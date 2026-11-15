@@ -1,7 +1,7 @@
 {
   "release_date": "2026-11-15",
   "simulator_revision": "c33fc2a721afb7c8357479d8470cdcb9fa7d9c99",
-  "website_input_revision": "678f39474f4fba1a165a5705abf5d2b9dfefab93",
+  "website_input_revision": "6386d6227e6fe76b50b78f0630385c0c2cf92dbd",
   "source_packages": {
     "07": {
       "archive": "inertance-2026-10-07-source.zip",
@@ -30,6 +30,13 @@
       "simulator_revision": "c33fc2a721afb7c8357479d8470cdcb9fa7d9c99",
       "website_input_revision": "678f39474f4fba1a165a5705abf5d2b9dfefab93",
       "clean_rebuild": "byte-for-byte PASS"
+    },
+    "2026-11-15-r2": {
+      "archive": "inertance-2026-11-15-source-r2.zip",
+      "sha256": "80441675ef38e1c1cea7f882387eb80901483f41fb68a45b1da15f233972dbba",
+      "simulator_revision": "c33fc2a721afb7c8357479d8470cdcb9fa7d9c99",
+      "website_input_revision": "6386d6227e6fe76b50b78f0630385c0c2cf92dbd",
+      "clean_rebuild": "byte-for-byte PASS"
     }
   },
   "validation": {
@@ -44,7 +51,8 @@
     "analytics": "intercepted tests; live checks DNT",
     "feedback": "intercepted tests; activated recipient configuration retained",
     "reference_figure_states": 23,
-    "reference_types": 16
+    "reference_types": 16,
+    "reference_favicon": "Local asset; corrected after initial live diagnostic"
   },
   "deployment_revision_authority": "GitHub Pages deployment headSha; mirror /release.json upstream_revision identifies the primary deployment. This record does not self-embed its future containing commit.",
   "limitations": [
