@@ -4,9 +4,8 @@
 from pathlib import Path
 import hashlib,json,zipfile,re
 site=Path(__file__).resolve().parent.parent
-releases={'2026-10-07':21,'2026-10-12':24,'2026-10-28':25,'2026-11-15':25}
-for day,modules in releases.items():
- name=f'inertance-{day}-source'
+releases={'inertance-2026-10-07-source':21,'inertance-2026-10-12-source':24,'inertance-2026-10-28-source':25,'inertance-2026-11-15-source':25,'inertance-2026-11-15-source-r2':25}
+for name,modules in releases.items():
  archive=site/'source'/f'{name}.zip';data=archive.read_bytes()
  assert hashlib.sha256(data).hexdigest()==(site/'source'/f'{name}.sha256').read_text().split()[0]
  manifest=json.loads((site/'source'/f'{name}.manifest.json').read_text())
@@ -28,4 +27,4 @@ for path in ['app/index.html','lab/index.html','about/index.html','source/index.
 assert 'only' in (site/'CONTENT-LICENSE.md').read_text().lower()
 assert 'retained solely' not in (site/'README.md').read_text()
 assert 'uncommitted changes' not in (site/'app/index.html').read_text()
-print('Source archive checks passed: four ZIPs, hashes, module inventories, scoped licences, full dependency notices and visitor links.')
+print('Source archive checks passed: five ZIPs, hashes, module inventories, scoped licences, full dependency notices and visitor links.')
