@@ -14,3 +14,13 @@ differential-transformer design, private source revision
 4090b5a29514363bd387dfe5b431ddec40b013b8. Integrated and reviewed with the existing
 native electrical solver; its AGPL-3.0-or-later source notices are retained.
 The drawing and gear tooth contact are illustrative, not physical validation.
+
+## Reference-page math — 12 November 2026 (local)
+
+KaTeX 0.19.1 renders the authored LaTeX at build time. The page serves static
+HTML/MathML and local CSS/fonts. The unmodified JavaScript/CSS distribution is
+MIT licensed; the bundled unmodified fonts retain SIL OFL 1.1 and their embedded
+copyright/reserved-font-name notices. See [licence](assets/vendor/katex/LICENSE),
+[font licence](assets/vendor/katex/OFL.txt),
+[font notices](assets/vendor/katex/FONT-NOTICES.txt) and
+[pinned provenance](assets/vendor/katex/provenance.json).

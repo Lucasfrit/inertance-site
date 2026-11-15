@@ -41,6 +41,11 @@ const { chromium } = require(process.env.PLAYWRIGHT || path.join(process.env.HOM
     if (process.env.SOURCE_REV) assert(stamp.startsWith(`cwas ${process.env.SOURCE_REV} ·`), stamp);
     assert.equal(await page.inputValue('#ed-converter'), 'buck');
     assert.equal(await page.evaluate(() => circuitEditor.model.metadata.mode), 'ripple');
+    assert.equal(await page.inputValue('[data-host=speed]'), '75', 'fresh playback defaults to 1x');
+    await page.evaluate(() => circuitEditor.setModel({mode:'ideal'}));
+    assert.equal(await page.evaluate(() => circuitEditor.schematic.key), 'buck', 'simulation settings keep the example identity');
+    assert.equal(await page.evaluate(() => circuitEditor.schematic.dirty), false);
+    await page.evaluate(() => circuitEditor.setModel({mode:'ripple',view:'settled'}));
     await page.click('#ed-play');
     await page.waitForFunction(() => circuitEditor.time > 0);
     await page.click('#ed-play');
@@ -88,8 +93,8 @@ const { chromium } = require(process.env.PLAYWRIGHT || path.join(process.env.HOM
     assert.deepEqual([...scriptHosts], [origin], 'all runtime JavaScript comes from our own site');
     const source = await page.goto(origin + '/source/'); assert.equal(source.status(), 200);
     assert.match(await page.textContent('main'), /AGPL-3.0-or-later/);
-    for (const day of ['07', '12', '28']) {
-      const name = `inertance-2026-10-${day}-source`;
+    for (const day of ['2026-10-07', '2026-10-12', '2026-10-28', '2026-11-15']) {
+      const name = `inertance-${day}-source`;
       const verified = await page.evaluate(async name => {
         const zip = await fetch(`/source/${name}.zip`), sum = await fetch(`/source/${name}.sha256`);
         if (!zip.ok || !sum.ok) return false;
@@ -101,10 +106,18 @@ const { chromium } = require(process.env.PLAYWRIGHT || path.join(process.env.HOM
     for (const path of ['/LICENSE', '/SOFTWARE-NOTICE.md', '/CONTENT-LICENSE.md', '/CONTRIBUTING.md', '/THIRD-PARTY-NOTICES.md', '/assets/vendor/d3.BUNDLE-NOTICES.txt', '/changelog/']) {
       assert.equal(await page.evaluate(async path => (await fetch(path)).status, path), 200, path);
     }
+    const reference = await page.goto(origin + '/analogy/'); assert.equal(reference.status(), 200);
+    assert.equal(await page.getByRole('heading', {name:'How it works',exact:true}).count(), 1);
+    assert.equal(await page.locator('.law-pair .katex-mathml math').count(), 32);
+    await page.locator('main img').evaluateAll(imgs => imgs.forEach(i => i.loading='eager'));
+    await page.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth));
+    assert.equal(await page.locator('main img').count(), 23);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page.screenshot({path:path.join(out,'live-analogy-phone.png'),fullPage:true});
     const sitemap = await page.goto(origin + '/sitemap.xml');
     assert.equal(sitemap.status(), 200);
     assert((await sitemap.text()).includes(canonical + '/about/'));
     assert.deepEqual(errors, []);
-    console.log('Production: site entry, committed source stamp, buck playback, three memory examples, source downloads/hashes, licences/changelog, fullboost hash, themes, phone, lab, about, sitemap, local runtime scripts and zero browser errors passed. ' + stamp);
+    console.log('Production: site entry, committed source stamp, 1x playback, clean simulation edits, three memory examples, four source downloads/hashes, analogy figures/math, licences/changelog, fullboost hash, themes, phone, lab, about, sitemap, local runtime scripts and zero browser errors passed. ' + stamp);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

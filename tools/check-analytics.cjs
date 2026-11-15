@@ -68,6 +68,8 @@ const cors = {'access-control-allow-origin':'*'};
     await action(p,'ed-model-ideal'); await waitHits(t.hits,4);assert.equal(t.hits[3].body.payload.name,'mode_ideal');
     await p.evaluate(()=>circuitEditor.setTiming({duration:.02}));await waitHits(t.hits,5);assert.equal(t.hits[4].body.payload.name,'circuit_edited');
     await p.evaluate(()=>circuitEditor.setTiming({duration:.025}));await settle(p);assert.equal(t.hits.length,5,'first edit only');
+    assert(await p.locator('#ed-default-view').isDisabled(),'timing experiments are not schematic edits');
+    await p.evaluate(()=>{circuitEditor.select(circuitEditor.document.components.find(c=>c.type==='resistor').id);document.getElementById('ed-rotate').click();});await settle(p);assert.equal(t.hits.length,5,'real schematic edit retains first-edit event deduplication');
     await action(p,'ed-default-view');await waitHits(t.hits,6);assert.equal(t.hits[5].body.payload.name,'changes_discarded');
     await action(p,'ed-arrange');await p.waitForFunction(()=>!circuitEditor.arranging);await waitHits(t.hits,7);assert.equal(t.hits[6].body.payload.name,'arrange_completed');
     await action(p,'ed-load');await p.fill('#ed-json','PRIVATE_INVALID_JSON');await p.click('#ed-import');await waitHits(t.hits,8);assert.equal(t.hits[7].body.payload.name,'import_json_apply_failed');await p.click('#ed-close-transfer');

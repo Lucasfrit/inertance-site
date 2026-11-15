@@ -127,6 +127,7 @@ def main():
 
     step("4 site build")
     run([sys.executable, "build_app.py"], SITE, "build_app.py")
+    run(["node", "build_analogy.cjs"], SITE, "build_analogy.cjs")
     if not args.skip_lab:
         run([sys.executable, "build.py"], SITE, "build.py (lab/)")
 
@@ -135,6 +136,7 @@ def main():
         print("  skip  tools/check-app.cjs (--quick)")
     else:
         run(["node", "tools/check-app.cjs"], SITE, "tools/check-app.cjs")
+        run(["node", "tools/check-analogy.cjs"], SITE, "tools/check-analogy.cjs")
         run(["node", str(SIM / "check-editor-differential-browser.cjs")], SITE, "check-editor-differential-browser.cjs")
         run(["node", str(SIM / "check-editor-memristor-browser.cjs")], SITE, "check-editor-memristor-browser.cjs (both shells)")
         run(["node", "tools/check-modes.cjs"], SITE, "tools/check-modes.cjs")
@@ -143,6 +145,7 @@ def main():
         run(["node", str(SIM / "check-editor-example-layouts-browser.cjs")], SITE, "check-editor-example-layouts-browser.cjs (both shells)")
         run(["node", str(SIM / "check-editor-schematics-browser.cjs")], SITE, "check-editor-schematics-browser.cjs (both shells)")
         run(["node", str(SIM / "check-editor-followup-browser.cjs")], SITE, "check-editor-followup-browser.cjs (both shells)")
+        run(["node", str(SIM / "check-editor-edit-detection-browser.cjs")], SITE, "check-editor-edit-detection-browser.cjs (both shells)")
         run(["node", str(SIM / "check-editor-mode-history-browser.cjs")], SITE, "check-editor-mode-history-browser.cjs (both shells)")
 
     if not args.quick:

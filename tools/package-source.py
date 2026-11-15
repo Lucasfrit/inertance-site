@@ -13,7 +13,7 @@ simrev=git(sim,'rev-parse',a.simulator_revision).decode().strip();siterev=git(HE
 module_manifest=json.loads(git(sim,'show',simrev+':simulator/editor-modules.json'))
 simfiles=['simulator/'+m for m in module_manifest['modules']]+['simulator/'+m for m in ['editor-modules.json','editor-shell.html','build-editor.py','build-lab.py','lab-shell.html','lab-model.js','lab-ui-prefix.js','lab-diagrams.js','lab-plots.js','lab-ui-suffix.js','boost-preview.fragment.html']]
 site_tree=git(HERE,'ls-tree','-r','--name-only',siterev).decode().splitlines()
-sitefiles=[p for p in site_tree if p.startswith(('app-src/','assets/vendor/','assets/analytics/','app/assets/','app/community/','teaching/','about/','changelog/')) or p in ['build_app.py','build.py','app/index.html','lab/index.html','LICENSE','SOFTWARE-NOTICE.md','CONTENT-LICENSE.md','THIRD-PARTY-NOTICES.md','CONTRIBUTING.md','tools/package-source.py','index.html','robots.txt','sitemap.xml','source/index.html']]
+sitefiles=[p for p in site_tree if p.startswith(('app-src/','assets/vendor/','assets/analytics/','app/assets/','app/community/','teaching/','about/','changelog/','analogy/','analogy-src/')) or p in ['build_app.py','build.py','build_analogy.cjs','app/index.html','lab/index.html','LICENSE','SOFTWARE-NOTICE.md','CONTENT-LICENSE.md','THIRD-PARTY-NOTICES.md','CONTRIBUTING.md','tools/package-source.py','tools/export-analogy-figures.cjs','tools/check-analogy.cjs','index.html','robots.txt','sitemap.xml','source/index.html']]
 original={};adaptations=[]
 with tempfile.TemporaryDirectory(prefix='inertance-source-') as tmp:
  root=Path(tmp)/a.name;root.mkdir();
@@ -82,9 +82,12 @@ Third-party code retains its own notices in inertance-site/assets/vendor/.
 The later release's specifically named teaching guide has the additional
 CC BY-SA grant in CONTENT-LICENSE.md. Existing grants remain in place.
 ''')
- expected={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and (str(p.relative_to(root)).startswith(('inertance-site/app/','inertance-site/lab/','inertance-site/assets/analytics/')))}
+ expected={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and (str(p.relative_to(root)).startswith(('inertance-site/app/','inertance-site/lab/','inertance-site/assets/analytics/','inertance-site/analogy/')))}
  for wd,cmd in [('cwas/simulator',['build-editor.py','build-lab.py']),('inertance-site',['build_app.py','build.py'])]:
   for script in cmd:subprocess.run(['python3',script],cwd=root/wd,check=True,capture_output=True)
+ if (root/'inertance-site/build_analogy.cjs').exists():
+  subprocess.run(['node','build_analogy.cjs'],cwd=root/'inertance-site',check=True,capture_output=True)
+  with (root/'README.md').open('a') as readme:readme.write('\nThe analogy reference is pre-rendered. To regenerate its LaTeX after editing the source template, run `node inertance-site/build_analogy.cjs` (Node.js 18+). CSS/fonts and the pinned renderer are bundled; no npm install or network is needed.\n')
  for path,h in expected.items():
   assert hashlib.sha256((root/path).read_bytes()).hexdigest()==h,'Rebuild differs: '+path
  manifest={**frozen,'package':a.name,'provenance':{'software':'AGPL-3.0-or-later; Lucas Wybrandt copyrightable contributions, AI assistance/human review, preserved third-party rights','content_cc_by_sa_4_0':['inertance-site/teaching/memory-and-circuits.md'] if not a.historical else [],'native_memory_demo_adaptation':'3e58764a863c77a977314100d433467a3c5505e3; different native implicit network integration' if not a.historical else None,'additional_content_exclusions':['logos','historical raster','course-informed layouts','embedded software graphics (existing AGPL retained)'],'dependency_provenance':'inertance-site/assets/vendor/d3-dependencies.json and full bundle notices'},'modules':module_manifest['modules'],'original_revision_file_sha256':original,'portable_adaptations':adaptations,'rebuild':{'result':'byte-for-byte PASS','outputs_sha256':expected},'files_sha256':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}}

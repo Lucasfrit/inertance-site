@@ -50,17 +50,33 @@
     <details class="menu" data-menu>
       <summary>Help</summary>
       <div class="menu-body help">
-        <b>Editing</b>
-        <p>Pick a part in the Builder, then click the canvas to place it (R rotates, Esc cancels). Choose Connect, click to start a pipe and click again to finish. Circles along pipes create branches; nearby terminals snap. Red rings mark loose ends. Drag empty space to pan. Drag a part to move it with its pipes; Shift-drag detaches it. Drop a loose two-terminal part onto a highlighted pipe to insert it in series. Crossings do not connect.</p>
-        <p>Click a switch body to toggle it. A diode is a swing check valve that only opens with forward flow. Click a part or pipe to probe its voltage and current.</p>
-        <b>What the simulation assumes</b>
-        <p>Ripple defaults to verified steady state; Transients starts from zero stored energy. Educational switched RLC solver (backward Euler), not SPICE: DC and sine supplies, resistors, capacitors, inductors, 2–4 coupled windings (k = 1 by default), PWM switches and up to eight diodes (forward drop + 0.01 Ω, no reverse current or recovery). Wires are ideal. Leakage mode includes an inspectable primary RC snubber for recognized flyback and forward circuits. Saturation and reverse recovery are not modeled. Floating nodes and interrupted inductor current are reported rather than hidden.</p>
-      <p><a href="../source/">Software, release source &amp; licences</a> · <a href="../changelog/">Changelog</a></p>
-      <p><a href="../about/">About Inertance, contact &amp; privacy</a> · <a href="https://github.com/Lucasfrit/inertance-site/issues">Report a problem</a></p>
-      <p><button type="button" data-analytics-settings>Analytics settings</button></p>
+        <b>Build and explore</b>
+        <p>Choose a circuit to try. Run / Pause controls playback; Simulation changes the model and timing. Use <em>How it works</em> in the top bar for component figures, equations and the water analogy.</p>
+        <details class="help-topic"><summary>Edit parts and pipes</summary>
+          <p>In Build, choose a part and click to place it. Click two fittings to connect a pipe; click a pipe to branch it. Crossings do not connect. Loose fittings are highlighted while connecting.</p>
+          <p>Click a part for Properties and its waveforms. Drag parts or pipe bends to move them; Shift-drag detaches a part. Drop a loose two-terminal part onto a highlighted pipe to insert it. Drag empty space to pan.</p>
+          <p><kbd>R</kbd> rotates a part; <kbd>Esc</kbd> cancels placement or a connection. Undo / Redo recovers edits. Auto arrange is in Build and only runs when you choose it.</p>
+        </details>
+        <details class="help-topic"><summary>Save and discard</summary>
+          <p>Adding, removing, connecting or moving parts and pipes, or changing a component value, marks a schematic as edited. Trying simulation settings does not create a new schematic.</p>
+          <p>Edited drafts stay in this browser. Save sets a checkpoint; Discard returns to the original example or your saved checkpoint. Save JSON gives you a portable copy. Browser saving is separate from analytics consent.</p>
+        </details>
+        <details class="help-topic"><summary>Simulation and model limits</summary>
+          <p>Ripple shows verified steady state. Transients shows startup; some examples need it. Leakage is experimental, with finite coupling and a primary RC snubber only for supported flyback and reset-forward circuits.</p>
+          <p>This is an educational circuit model, not SPICE or a fluid simulation. Wires are ideal. Generic core saturation and diode reverse recovery are not modeled. Floating nodes, interrupted inductor current and failed settling are reported.</p>
+        </details>
+        <nav class="help-links" aria-label="Help resources">
+          <a href="../source/" target="_blank" rel="noopener">Source &amp; licences</a>
+          <a href="../changelog/" target="_blank" rel="noopener">Changelog</a>
+          <a href="../about/" target="_blank" rel="noopener">About &amp; privacy</a>
+          <a href="https://github.com/Lucasfrit/inertance-site/issues" target="_blank" rel="noopener">Report a problem</a>
+        </nav>
+        <button type="button" data-analytics-settings>Analytics settings</button>
         <p class="menu-note build-stamp" data-host="build"></p>
       </div>
     </details>
+
+    <a class="head-button learn-link" data-analogy-reference href="../analogy/?from=app" target="_blank" rel="opener">How it works</a>
 
     <span class="head-spacer"></span>
 
@@ -189,11 +205,11 @@
         <span id="ed-time" class="time"></span>
         <input id="ed-scrub" type="range" min="0" max="10000" value="0" aria-label="Physical time">
         <span class="duration" data-host="duration"></span>
-      <div class="viewing-controls">        <label>Speed <select data-host="speed"><option value="25">0.01×</option><option value="36.93">0.03×</option><option value="50" selected>0.1×</option><option value="61.93">0.3×</option><option value="75">1×</option><option value="86.93">3×</option><option value="100">10×</option></select></label>
+      <div class="viewing-controls">        <label>Speed <select data-host="speed"><option value="25">0.01×</option><option value="36.93">0.03×</option><option value="50">0.1×</option><option value="61.93">0.3×</option><option value="75" selected>1×</option><option value="86.93">3×</option><option value="100">10×</option></select></label>
         <label class="loop">Loop <select data-host="loop"><option value="1">Continuous</option><option value="0">One run</option></select></label>
 </div>
         <button id="ed-reset" type="button">Reset time</button>
-        <span class="sr"><input id="ed-speed" type="range" min="0" max="100" value="50" step="any" tabindex="-1" aria-hidden="true"><output id="ed-speed-label">0.1×</output></span>
+        <span class="sr"><input id="ed-speed" type="range" min="0" max="100" value="75" step="any" tabindex="-1" aria-hidden="true"><output id="ed-speed-label">1×</output></span>
       </div>
 
 

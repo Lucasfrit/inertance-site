@@ -1,0 +1,814 @@
+{
+  "license": "AGPL-3.0-or-later; existing software-art route; no additional CC grant",
+  "method": "Frozen native SVG and solved samples; essential port labels only. Build-time extraction only; no solver loaded on the reference page.",
+  "sources": [
+    {
+      "file": "cwas/simulator/editor-ui.js",
+      "sha256": "720a391748daf4c03cdde06e552d5aa582ad136c9a283a9801b88ac8eb5e3089"
+    },
+    {
+      "file": "cwas/simulator/editor-document.js",
+      "sha256": "728541438485fcea8633cb58f1a44f3c1f9ec424e029040dd466695859ee09f2"
+    },
+    {
+      "file": "cwas/simulator/editor-differential.js",
+      "sha256": "62b9cb40efd9f799e5aa213651f5fc3685e18c058c00a1fd96c2475e12717251"
+    },
+    {
+      "file": "cwas/simulator/editor-memristor.js",
+      "sha256": "56b5afc282606d8e9e2aba8cff2bfd0a958f521f8d8be63018526be66e9b9c42"
+    },
+    {
+      "file": "cwas/simulator/editor-hydraulics.js",
+      "sha256": "d5003eec60011376324b83fe3145af193a3c6b7b0187b1bfcb5810c4a1c09331"
+    }
+  ],
+  "figures": [
+    {
+      "file": "supply.svg",
+      "panels": [],
+      "preset": "buck",
+      "captures": [
+        {
+          "state": "start",
+          "t": 0,
+          "component": {
+            "id": "V1",
+            "type": "source",
+            "value": 12,
+            "x": 100,
+            "y": 300,
+            "rotation": 0
+          },
+          "readings": {
+            "currents": {
+              "V1": -119.9992000053333,
+              "Rin": 119.9992000053333,
+              "Ci": 119.99920000533159,
+              "Q1": 1.7021163114080225e-12,
+              "D1": 0,
+              "L1": 1.7021163114080225e-12,
+              "Co": 1.7021161695650082e-12,
+              "Rload": 1.418430141304174e-19
+            }
+          },
+          "title": "Motor + impeller"
+        }
+      ]
+    },
+    {
+      "file": "resistor.svg",
+      "panels": [],
+      "preset": "buck",
+      "captures": [
+        {
+          "state": "start",
+          "t": 0,
+          "component": {
+            "id": "Rin",
+            "type": "resistor",
+            "value": 0.1,
+            "x": 190,
+            "y": 120,
+            "rotation": 0
+          },
+          "readings": {
+            "currents": {
+              "V1": -119.9992000053333,
+              "Rin": 119.9992000053333,
+              "Ci": 119.99920000533159,
+              "Q1": 1.7021163114080225e-12,
+              "D1": 0,
+              "L1": 1.7021163114080225e-12,
+              "Co": 1.7021161695650082e-12,
+              "Rload": 1.418430141304174e-19
+            }
+          },
+          "title": "Narrow passage"
+        }
+      ]
+    },
+    {
+      "file": "capacitor.svg",
+      "panels": [
+        "capacitor-1.svg",
+        "capacitor-2.svg"
+      ],
+      "preset": "buffer",
+      "captures": [
+        {
+          "state": "start",
+          "t": 0,
+          "component": {
+            "id": "C1",
+            "type": "capacitor",
+            "x": 440,
+            "y": 260,
+            "rotation": 0,
+            "value": 220
+          },
+          "readings": {
+            "currents": {
+              "V1": -1.199999945454548,
+              "R1": 1.199999945454548,
+              "C1": 1.1999999454545482,
+              "Q1": 0,
+              "R2": 0
+            }
+          },
+          "title": "Uncharged"
+        },
+        {
+          "state": "capCharged",
+          "t": 0.0017800000000000001,
+          "component": {
+            "id": "C1",
+            "type": "capacitor",
+            "x": 440,
+            "y": 260,
+            "rotation": 0,
+            "value": 220
+          },
+          "readings": {
+            "currents": {
+              "V1": -0.535295628481071,
+              "R1": 0.5352956284810708,
+              "C1": 0.535295628480663,
+              "Q1": 0,
+              "R2": 0
+            }
+          },
+          "title": "Charged: wall displaced"
+        }
+      ]
+    },
+    {
+      "file": "inductor.svg",
+      "panels": [],
+      "preset": "freewheel",
+      "captures": [
+        {
+          "state": "middle",
+          "t": 0.0207936,
+          "component": {
+            "id": "L1",
+            "type": "inductor",
+            "x": 480,
+            "y": 200,
+            "value": 47,
+            "rotation": 0
+          },
+          "readings": {
+            "currents": {
+              "V1": 0,
+              "Q1": 0,
+              "L1": 0.1034608193361631,
+              "R1": 0.1034608193361652,
+              "D1": 0.1034608193361631
+            }
+          },
+          "title": "Paddles + inertia J"
+        }
+      ]
+    },
+    {
+      "file": "diode.svg",
+      "panels": [
+        "diode-1.svg",
+        "diode-2.svg"
+      ],
+      "preset": "buck",
+      "captures": [
+        {
+          "state": "blocked",
+          "t": 0,
+          "component": {
+            "id": "D1",
+            "type": "diode",
+            "value": 0.3,
+            "x": 550,
+            "y": 300,
+            "rotation": 0
+          },
+          "readings": {
+            "currents": {
+              "V1": -119.9992000053333,
+              "Rin": 119.9992000053333,
+              "Ci": 119.99920000533159,
+              "Q1": 1.7021163114080225e-12,
+              "D1": 0,
+              "L1": 1.7021163114080225e-12,
+              "Co": 1.7021161695650082e-12,
+              "Rload": 1.418430141304174e-19
+            }
+          },
+          "title": "Flap shut"
+        },
+        {
+          "state": "conducting",
+          "t": 0.0005,
+          "component": {
+            "id": "D1",
+            "type": "diode",
+            "value": 0.3,
+            "x": 550,
+            "y": 300,
+            "rotation": 0
+          },
+          "readings": {
+            "currents": {
+              "V1": -1.108661192339716,
+              "Rin": 1.1086611923396994,
+              "Ci": 1.1086611921840015,
+              "Q1": 0,
+              "D1": 1.1389173486693993,
+              "L1": 1.1389173486693993,
+              "Co": 0.928212058326494,
+              "Rload": 0.21070529030238772
+            }
+          },
+          "title": "Forward flow opens flap"
+        }
+      ]
+    },
+    {
+      "file": "switch.svg",
+      "panels": [
+        "switch-1.svg",
+        "switch-2.svg"
+      ],
+      "preset": "buck",
+      "captures": [
+        {
+          "state": "gateOff",
+          "t": 0.0005,
+          "component": {
+            "id": "Q1",
+            "type": "switch",
+            "value": 1,
+            "x": 430,
+            "y": 120,
+            "rotation": 0,
+            "ron": 0.02,
+            "pwm": {
+              "frequency": 1000,
+              "duty": 0.5,
+              "phase": 0
+            }
+          },
+          "readings": {
+            "currents": {
+              "V1": -1.108661192339716,
+              "Rin": 1.1086611923396994,
+              "Ci": 1.1086611921840015,
+              "Q1": 0,
+              "D1": 1.1389173486693993,
+              "L1": 1.1389173486693993,
+              "Co": 0.928212058326494,
+              "Rload": 0.21070529030238772
+            }
+          },
+          "title": "Channel off"
+        },
+        {
+          "state": "gateOn",
+          "t": 0,
+          "component": {
+            "id": "Q1",
+            "type": "switch",
+            "value": 1,
+            "x": 430,
+            "y": 120,
+            "rotation": 0,
+            "ron": 0.02,
+            "pwm": {
+              "frequency": 1000,
+              "duty": 0.5,
+              "phase": 0
+            }
+          },
+          "readings": {
+            "currents": {
+              "V1": -119.9992000053333,
+              "Rin": 119.9992000053333,
+              "Ci": 119.99920000533159,
+              "Q1": 1.7021163114080225e-12,
+              "D1": 0,
+              "L1": 1.7021163114080225e-12,
+              "Co": 1.7021161695650082e-12,
+              "Rload": 1.418430141304174e-19
+            }
+          },
+          "title": "Channel on"
+        }
+      ]
+    },
+    {
+      "file": "switch-diode.svg",
+      "panels": [
+        "switch-diode-1.svg",
+        "switch-diode-2.svg"
+      ],
+      "preset": "body",
+      "captures": [
+        {
+          "state": "gateOff",
+          "t": 0.01,
+          "component": {
+            "id": "Q1",
+            "type": "switch",
+            "value": 10,
+            "bodyDiode": {
+              "value": 0.3
+            },
+            "pwm": {
+              "frequency": 10,
+              "duty": 0.1
+            },
+            "x": 400,
+            "y": 0,
+            "rotation": 0
+          },
+          "readings": {
+            "currents": {
+              "V1": 0,
+              "R1": -5.551115123125783e-18,
+              "Q1": 0,
+              "Q1.diode": 0,
+              "Q1.total": 0
+            }
+          },
+          "title": "Gate off; flap shut"
+        },
+        {
+          "state": "passive",
+          "t": 0.5102,
+          "component": {
+            "id": "Q1",
+            "type": "switch",
+            "value": 10,
+            "bodyDiode": {
+              "value": 0.3
+            },
+            "pwm": {
+              "frequency": 10,
+              "duty": 0.1
+            },
+            "x": 400,
+            "y": 0,
+            "rotation": 0
+          },
+          "readings": {
+            "currents": {
+              "V1": 0.008418357840406579,
+              "R1": -0.008418357840406576,
+              "Q1": 0,
+              "Q1.diode": 0.008418357840406579,
+              "Q1.total": -0.008418357840406579
+            }
+          },
+          "title": "Gate off; diode conducting"
+        }
+      ]
+    },
+    {
+      "file": "differential.svg",
+      "panels": [
+        "differential-1.svg",
+        "differential-2.svg"
+      ],
+      "preset": "flyback",
+      "captures": [
+        {
+          "state": "charge",
+          "t": 0.000034,
+          "component": {
+            "id": "T1",
+            "type": "coupled",
+            "value": 4.7,
+            "x": 580,
+            "y": 270,
+            "rotation": 0,
+            "turns": [
+              1,
+              1
+            ],
+            "coupling": 1,
+            "windingFlips": [
+              true,
+              false
+            ],
+            "windingSides": [
+              270,
+              90
+            ]
+          },
+          "readings": {
+            "currents": {
+              "V1": -14.320621310789935,
+              "Rin": 14.320621310789932,
+              "Ci": 14.267559573140023,
+              "T1.w1": 0.053061737649404986,
+              "T1.w2": 0,
+              "Q1": 0.05306173764940498,
+              "Dout": 0,
+              "Co": 0,
+              "Rload": 0,
+              "T1": 0.053061737649404986
+            }
+          },
+          "title": "Charge: primary turns"
+        },
+        {
+          "state": "release",
+          "t": 0.00040199999999999996,
+          "component": {
+            "id": "T1",
+            "type": "coupled",
+            "value": 4.7,
+            "x": 580,
+            "y": 270,
+            "rotation": 0,
+            "turns": [
+              1,
+              1
+            ],
+            "coupling": 1,
+            "windingFlips": [
+              true,
+              false
+            ],
+            "windingSides": [
+              270,
+              90
+            ]
+          },
+          "readings": {
+            "currents": {
+              "V1": -0.8298347380966552,
+              "Rin": 0.8298347380966575,
+              "Ci": 0.8298347380967711,
+              "T1.w1": 5.605002277911277e-17,
+              "T1.w2": 0.97828903873494,
+              "Q1": 0,
+              "Dout": 0.97828903873494,
+              "Co": 0.9766612699516871,
+              "Rload": 0.0016277687832527636,
+              "T1": 5.605002277911277e-17
+            }
+          },
+          "title": "Release: primary stops"
+        }
+      ]
+    },
+    {
+      "file": "coupled3.svg",
+      "panels": [],
+      "preset": "forward",
+      "captures": [
+        {
+          "state": "middle",
+          "t": 0.0064979999999999994,
+          "component": {
+            "id": "T1",
+            "type": "coupled3",
+            "value": 20,
+            "x": 650,
+            "y": 330,
+            "rotation": 0,
+            "turns": [
+              1,
+              1,
+              1
+            ],
+            "coupling": 1,
+            "windingSides": [
+              270,
+              270,
+              90
+            ],
+            "windingFlips": [
+              true,
+              false,
+              false
+            ]
+          },
+          "readings": {
+            "currents": {
+              "V1": 0.18521893862254404,
+              "Rin": -0.18521893862253336,
+              "Ci": -0.006714296745127046,
+              "T1.w1": -4.34669305389411e-17,
+              "T1.w2": 0.17850464163302784,
+              "T1.w3": 0,
+              "Q1": 0,
+              "Dout": 0,
+              "Dreset": 0.17850464163302784,
+              "Dfree": 0.6042740939238496,
+              "Lout": 0.6042740939238496,
+              "Co": 0.2032286331625944,
+              "Rload": 0.401045460826501,
+              "T1": -4.34669305389411e-17
+            }
+          },
+          "title": "Three windings (reset variant)"
+        }
+      ]
+    },
+    {
+      "file": "coupled4.svg",
+      "panels": [],
+      "preset": "four",
+      "captures": [
+        {
+          "state": "middle",
+          "t": 0.052,
+          "component": {
+            "id": "T1",
+            "type": "coupled4",
+            "value": 20,
+            "turns": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "coupling": 1,
+            "x": 400,
+            "y": 0,
+            "rotation": 0
+          },
+          "readings": {
+            "currents": {
+              "V1": 0.23491791148025598,
+              "Rin": -0.23491791148024416,
+              "T1.w1": -0.2349179114802532,
+              "T1.w2": 0.11775323989523025,
+              "T1.w3": 0.11775323989523026,
+              "T1.w4": 0.11775323989523026,
+              "R2": -0.1177532398952394,
+              "R3": -0.1177532398952394,
+              "R4": -0.1177532398952394,
+              "T1": -0.2349179114802532
+            }
+          },
+          "title": "Four windings (2 + 2)"
+        }
+      ]
+    },
+    {
+      "file": "memristor.svg",
+      "panels": [
+        "memristor-1.svg",
+        "memristor-2.svg"
+      ],
+      "preset": "memristor",
+      "captures": [
+        {
+          "state": "start",
+          "t": 0,
+          "component": {
+            "id": "M1",
+            "type": "memristor",
+            "value": 5000,
+            "Ron": 100,
+            "QD": 0.001,
+            "x0": 0.2,
+            "window": "hard",
+            "p": 4,
+            "x": 420,
+            "y": 280,
+            "rotation": 0
+          },
+          "readings": {
+            "currents": {
+              "V1": 0,
+              "M1": 0,
+              "Rref": 0
+            },
+            "memory": {
+              "x": 0.2,
+              "resistance": 4020,
+              "window": 1,
+              "power": 0
+            }
+          },
+          "title": "Plug extended (higher M)"
+        },
+        {
+          "state": "memoryOpen",
+          "t": 2.9999999999999996,
+          "component": {
+            "id": "M1",
+            "type": "memristor",
+            "value": 5000,
+            "Ron": 100,
+            "QD": 0.001,
+            "x0": 0.2,
+            "window": "hard",
+            "p": 4,
+            "x": 420,
+            "y": 280,
+            "rotation": 0
+          },
+          "readings": {
+            "currents": {
+              "V1": -8.474356653711401e-18,
+              "M1": 7.141178246283256e-18,
+              "Rref": 1.3331784074281445e-18
+            },
+            "memory": {
+              "x": 0.8672471006476141,
+              "resistance": 750.4892068266909,
+              "window": 1,
+              "power": 3.827226785899249e-32
+            }
+          },
+          "title": "Plug retracted (lower M)"
+        }
+      ]
+    },
+    {
+      "file": "pressuremeter.svg",
+      "panels": [],
+      "preset": "instruments",
+      "captures": [
+        {
+          "state": "middle",
+          "t": 1.3,
+          "component": {
+            "id": "PM1",
+            "type": "pressuremeter",
+            "value": 1,
+            "x": 650,
+            "y": 360,
+            "rotation": 0
+          },
+          "readings": {
+            "currents": {
+              "V1": -1.1706339097770921,
+              "In1": 1.1706339097770921,
+              "FM1": 1.1706339097770921,
+              "Load1": 1.1706339097770921,
+              "Out1": 1.1706339097770921,
+              "PM1": 0
+            }
+          },
+          "title": "Two sensing leads"
+        }
+      ]
+    },
+    {
+      "file": "flowmeter.svg",
+      "panels": [],
+      "preset": "instruments",
+      "captures": [
+        {
+          "state": "middle",
+          "t": 1.3,
+          "component": {
+            "id": "FM1",
+            "type": "flowmeter",
+            "value": 1,
+            "x": 420,
+            "y": 75,
+            "rotation": 0
+          },
+          "readings": {
+            "currents": {
+              "V1": -1.1706339097770921,
+              "In1": 1.1706339097770921,
+              "FM1": 1.1706339097770921,
+              "Load1": 1.1706339097770921,
+              "Out1": 1.1706339097770921,
+              "PM1": 0
+            }
+          },
+          "title": "Pitot-style column"
+        }
+      ]
+    },
+    {
+      "file": "fountain.svg",
+      "panels": [],
+      "preset": "instruments",
+      "captures": [
+        {
+          "state": "middle",
+          "t": 1.3,
+          "component": {
+            "id": "Load1",
+            "type": "load",
+            "value": 10,
+            "x": 800,
+            "y": 180,
+            "rotation": 0,
+            "loadView": "jet"
+          },
+          "readings": {
+            "currents": {
+              "V1": -1.1706339097770921,
+              "In1": 1.1706339097770921,
+              "FM1": 1.1706339097770921,
+              "Load1": 1.1706339097770921,
+              "Out1": 1.1706339097770921,
+              "PM1": 0
+            }
+          },
+          "title": "Jet view (resistive load)"
+        }
+      ]
+    },
+    {
+      "file": "fall.svg",
+      "panels": [],
+      "preset": "fall",
+      "captures": [
+        {
+          "state": "middle",
+          "t": 1.3,
+          "component": {
+            "id": "Load1",
+            "type": "load",
+            "value": 10,
+            "x": 800,
+            "y": 180,
+            "rotation": 0,
+            "loadView": "fall"
+          },
+          "readings": {
+            "currents": {
+              "V1": -1.1706339097770921,
+              "In1": 1.1706339097770921,
+              "FM1": 1.1706339097770921,
+              "Load1": 1.1706339097770921,
+              "Out1": 1.1706339097770921,
+              "PM1": 0
+            }
+          },
+          "title": "Falling-stream view"
+        }
+      ]
+    },
+    {
+      "file": "connectors.svg",
+      "panels": [],
+      "preset": "instruments",
+      "captures": [
+        {
+          "state": "middle",
+          "t": 1.3,
+          "component": {
+            "id": "In1",
+            "type": "input",
+            "value": 1,
+            "x": 240,
+            "y": 110,
+            "rotation": 0
+          },
+          "readings": {
+            "currents": {
+              "V1": -1.1706339097770921,
+              "In1": 1.1706339097770921,
+              "FM1": 1.1706339097770921,
+              "Load1": 1.1706339097770921,
+              "Out1": 1.1706339097770921,
+              "PM1": 0
+            }
+          },
+          "title": "Inlet connector"
+        }
+      ]
+    },
+    {
+      "file": "outlet.svg",
+      "panels": [],
+      "preset": "instruments",
+      "captures": [
+        {
+          "state": "middle",
+          "t": 1.3,
+          "component": {
+            "id": "Out1",
+            "type": "output",
+            "value": 1,
+            "x": 420,
+            "y": 500,
+            "rotation": 0
+          },
+          "readings": {
+            "currents": {
+              "V1": -1.1706339097770921,
+              "In1": 1.1706339097770921,
+              "FM1": 1.1706339097770921,
+              "Load1": 1.1706339097770921,
+              "Out1": 1.1706339097770921,
+              "PM1": 0
+            }
+          },
+          "title": "Outlet connector"
+        }
+      ]
+    }
+  ]
+}

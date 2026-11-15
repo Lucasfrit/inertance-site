@@ -509,3 +509,44 @@ deterministic stamping in normal builds. Original hashes, portable changes,
 input revisions and ZIP hashes are published. Input and deployment commits are
 separate to avoid circular revision claims. The full pipeline rejects source
 changes that occur after release preflight.
+
+## Component analogy reference — 12 November 2026 (local review)
+
+Help now links to `/analogy/`: a static reference covering all 16 native component
+types, their mechanisms, equations, units and limits. It includes 23 frozen native
+figure states, original introductory diagrams, section anchors, optional derivations
+and both themes/phone layouts. No new runtime dependency or solver change is needed.
+
+The link opens a separate reference tab while preserving the active simulator. Return
+to simulator focuses that same app; direct visitors have an ordinary `/app/` link.
+`analogy-src/page.html` is the authored source; `node build_analogy.cjs` renders
+LaTeX with pinned local KaTeX to `analogy/index.html`. `analogy.css` and
+`analogy.js` supply the layout and navigation;
+`tools/export-analogy-figures.cjs` refreshes the native SVGs and provenance after an
+intentional renderer update. The normal browser pipeline now includes
+`node tools/check-analogy.cjs`, covering layout, figures, links, accessibility and
+edited-circuit return/Undo. The mirror and next source package include `analogy/`.
+Existing historical source archives are unchanged. This addition is not published.
+
+The current review revision is compact and equation-led: 32 LaTeX groups in
+16 always-visible electrical/hydraulic pairs, 15 px prose, reduced figure text,
+a top-bar Back to simulation button and plain contents links. Details are optional.
+Terminology was checked against the supplied course notes. Still local only.
+
+The learning page is now named **How it works** and linked directly in the main
+app header. Its 46 px bar and 28 px controls match the desktop simulator. Larger
+native figures use tight individual SVG bounds; optional explanations have symbol
+keys, worked examples and locally rendered inline/display LaTeX. Narrow layouts
+keep short laws paired and use full-width layouts for longer formulas/diagrams.
+
+
+## November 15 reference and editing update
+
+How it works is linked directly in the main bar. Help is compact, with optional
+editing, saving and simulation-limit sections plus source/changelog/privacy links.
+Fresh speed is 75 on the editor slider (1×); explicit stored speed choices remain.
+Shared EditorSchematics.editKey defines circuit identity, including component values. Applying modes,
+timing/PWM or appearance does not create a custom copy or mark a
+saved checkpoint dirty. Full JSON/checkpoints retain those settings when explicitly
+saved or when a real topology/layout edit autosaves the working document.
+New both-shell desktop/phone regression: check-editor-edit-detection-browser.cjs.
