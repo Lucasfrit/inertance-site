@@ -1,7 +1,7 @@
 {
-  "release_date": "2026-10-28",
-  "simulator_revision": "ce9d800b0f30c59944b8a3c472a2f8d62452214d",
-  "website_input_revision": "1781bbe63343c281dfb5fbe3159f3f2c5eb95a9f",
+  "release_date": "2026-11-15",
+  "simulator_revision": "c33fc2a721afb7c8357479d8470cdcb9fa7d9c99",
+  "website_input_revision": "678f39474f4fba1a165a5705abf5d2b9dfefab93",
   "source_packages": {
     "07": {
       "archive": "inertance-2026-10-07-source.zip",
@@ -23,19 +23,28 @@
       "simulator_revision": "ce9d800b0f30c59944b8a3c472a2f8d62452214d",
       "website_input_revision": "1781bbe63343c281dfb5fbe3159f3f2c5eb95a9f",
       "clean_rebuild": "byte-for-byte PASS"
+    },
+    "2026-11-15": {
+      "archive": "inertance-2026-11-15-source.zip",
+      "sha256": "7c2bab80fa113daf42a3b46ec4155efe90b3cf342f08ea9e962379cce2e34bc3",
+      "simulator_revision": "c33fc2a721afb7c8357479d8470cdcb9fa7d9c99",
+      "website_input_revision": "678f39474f4fba1a165a5705abf5d2b9dfefab93",
+      "clean_rebuild": "byte-for-byte PASS"
     }
   },
   "validation": {
     "numerical_storage_suites": 19,
     "development_browser_suites": 3,
-    "site_both_shell_suites": 12,
+    "site_both_shell_suites": 14,
     "source_package_checks": "PASS",
     "preview_sizes": [
       1440,
       390
     ],
     "analytics": "intercepted tests; live checks DNT",
-    "feedback": "intercepted tests; activated recipient configuration retained"
+    "feedback": "intercepted tests; activated recipient configuration retained",
+    "reference_figure_states": 23,
+    "reference_types": 16
   },
   "deployment_revision_authority": "GitHub Pages deployment headSha; mirror /release.json upstream_revision identifies the primary deployment. This record does not self-embed its future containing commit.",
   "limitations": [
