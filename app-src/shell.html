@@ -259,6 +259,11 @@
     <section id="feedback" aria-label="Feedback form">
       <p class="muted">Send feedback directly to Lucas, or report a bug on GitHub.</p>
       <div class="feedback-links"><a href="https://github.com/Lucasfrit/inertance-site/issues/new" target="_blank" rel="noopener">Report a bug ↗</a><a href="https://github.com/Lucasfrit/inertance-site/issues" target="_blank" rel="noopener">View existing issues ↗</a></div>
+      <section id="feedback-confirmation" aria-labelledby="feedback-confirmation-title" hidden>
+        <h2 id="feedback-confirmation-title" tabindex="-1">Feedback submitted</h2>
+        <p>Thank you. Your message was accepted for delivery to Lucas.</p>
+        <button type="button" id="new-feedback">Send another message</button>
+      </section>
       <form id="feedback-form" class="panel" action="https://formsubmit.co/ajax/lucas@wybrandt.dk" method="post">
         <label>Topic<select id="feedback-kind" name="topic"><option value="idea">Suggestion</option><option value="bug">Bug report</option></select></label>
         <label>Title<input id="feedback-title" name="title" required placeholder="What could improve?"></label>
@@ -266,8 +271,8 @@
         <label>Email (optional)<input id="feedback-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
         <label class="feedback-trap" aria-hidden="true">Leave blank<input name="_honey" tabindex="-1" autocomplete="off"></label>
         <p class="muted">Your message and optional reply email are sent privately to Lucas via <a href="https://formsubmit.co/" target="_blank" rel="noopener">FormSubmit</a>.</p>
+        <p id="feedback-status" class="status" role="status"></p>
         <button class="primary" type="submit" id="send-feedback">Send feedback</button>
-        <div id="feedback-result" hidden><p id="feedback-status" role="status" aria-live="polite"></p></div>
       </form>
     </section>
   </div>

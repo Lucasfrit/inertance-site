@@ -210,31 +210,105 @@ function renderReview(){
   }
 }
 $('reset-local').onclick=()=>{try{localStorage.removeItem(storageKey);}catch{}queue=[];latestDraft=null;$('submission-result').hidden=true;renderReview();renderGallery();notice('review-status','This demo’s draft queue was cleared. Live app preferences were not changed.');};
-let feedbackSending=false,feedbackAttempt=null;
-const feedbackInputs=[$('feedback-kind'),$('feedback-title'),$('feedback-body'),$('feedback-email')];
-feedbackInputs.forEach(input=>input.addEventListener('input',()=>{if(!feedbackSending){feedbackAttempt=null;$('feedback-result').hidden=true;}}));
-$('feedback-form').onsubmit=async e=>{
-  e.preventDefault();if(feedbackSending)return;
-  const title=$('feedback-title').value.trim(),message=$('feedback-body').value,email=$('feedback-email').value.trim(),bug=$('feedback-kind').value==='bug';
-  $('feedback-result').hidden=false;
-  if(!title||!message.trim()){notice('feedback-status','Add a title and a message.',true);return;}
-  const form=$('feedback-form');if(!form.reportValidity())return;
-  const payload={name:'Inertance visitor',topic:bug?'Bug report':'Suggestion',title,message,_subject:'Inertance feedback · '+(bug?'Bug: ':'Suggestion: ')+title,_template:'table',_url:location.origin+location.pathname,_honey:form.elements._honey.value,...(email?{email,_replyto:email}:{})};
-  const key=JSON.stringify(payload);if(feedbackAttempt?.key===key&&feedbackAttempt.sent){notice('feedback-status','This message has already been sent. Edit it to send another.');return;}
-  feedbackSending=true;const button=$('send-feedback');button.disabled=true;button.textContent='Sending…';feedbackInputs.forEach(input=>input.readOnly=true);$('feedback-kind').disabled=true;
-  notice('feedback-status','Sending your feedback…');
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000);
-  try{
-    const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'strict-origin',signal:controller.signal});
-    const result=await response.json();
-    // FormSubmit can return HTTP 200 with the string "false"; that is not success.
-    if(!response.ok||(result.success!==true&&result.success!=='true')){
-      if(/activat/i.test(result.message||''))throw Error('Feedback delivery is awaiting inbox activation. Your message is still here; please try again after setup is complete.');
-      throw Error('Feedback could not be sent. Your message is still here; please try again.');
+const feedbackForm = $('feedback-form');
+const feedbackConfirmation = $('feedback-confirmation');
+const feedbackButtonSend = $('send-feedback');
+const feedbackInputs = [$('feedback-kind'), $('feedback-title'), $('feedback-body'), $('feedback-email')];
+let feedbackSending = false;
+let lastSubmittedFeedback;
+
+function showFeedbackConfirmation() {
+  feedbackConfirmation.hidden = false;
+  if (!feedbackPanel.hidden) {
+    const heading = $('feedback-confirmation-title');
+    heading.focus({preventScroll: true});
+    heading.scrollIntoView({block: 'nearest'});
+  }
+  feedbackForm.hidden = true;
+}
+
+$('new-feedback').onclick = () => {
+  feedbackForm.reset();
+  feedbackForm.hidden = false;
+  feedbackConfirmation.hidden = true;
+  notice('feedback-status', '');
+  $('feedback-title').focus();
+};
+
+for (const input of feedbackInputs) {
+  input.addEventListener('input', () => {
+    if (!feedbackSending) notice('feedback-status', '');
+  });
+}
+
+feedbackForm.onsubmit = async event => {
+  event.preventDefault();
+  if (feedbackSending || feedbackForm.hidden || !feedbackForm.reportValidity()) return;
+
+  const title = $('feedback-title').value.trim();
+  const message = $('feedback-body').value;
+  const email = $('feedback-email').value.trim();
+  const bug = $('feedback-kind').value === 'bug';
+  if (!title || !message.trim()) {
+    notice('feedback-status', 'Add a title and a message.', true);
+    $(title ? 'feedback-body' : 'feedback-title').focus();
+    return;
+  }
+  const payload = {
+    name: 'Inertance visitor',
+    topic: bug ? 'Bug report' : 'Suggestion',
+    title,
+    message,
+    _subject: 'Inertance feedback · ' + (bug ? 'Bug: ' : 'Suggestion: ') + title,
+    _template: 'table',
+    _url: location.origin + location.pathname,
+    _honey: feedbackForm.elements._honey.value,
+    ...(email ? {email, _replyto: email} : {})
+  };
+  const body = JSON.stringify(payload);
+  if (body === lastSubmittedFeedback) {
+    showFeedbackConfirmation();
+    return;
+  }
+
+  feedbackSending = true;
+  feedbackButtonSend.disabled = true;
+  feedbackButtonSend.textContent = 'Sending…';
+  feedbackInputs.forEach(input => input.readOnly = true);
+  $('feedback-kind').disabled = true;
+  notice('feedback-status', 'Sending your feedback…');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 60000);
+  try {
+    const response = await fetch(feedbackForm.action, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body,
+      credentials: 'omit',
+      referrerPolicy: 'strict-origin',
+      signal: controller.signal
+    });
+    const result = await response.json();
+    if (!response.ok || (result?.success !== true && result?.success !== 'true')) {
+      const message = /activat/i.test(result?.message || '')
+        ? 'Feedback is waiting for inbox activation. Your message is still here.'
+        : 'Could not submit feedback. Your message is still here. Please try again.';
+      notice('feedback-status', message, true);
+      return;
     }
-    feedbackAttempt={key,sent:true};notice('feedback-status','Feedback sent. Thank you!'+(email?' Lucas can reply to the email you provided.':''));
-  }catch(error){notice('feedback-status',error.name==='AbortError'?'Delivery could not be confirmed. Your message is still here. Wait a moment before trying again.':error.message.includes('inbox activation')?error.message:'Could not send feedback. Your message is still here; please try again.',true);}
-  finally{clearTimeout(timer);feedbackSending=false;button.disabled=false;button.textContent='Send feedback';feedbackInputs.forEach(input=>input.readOnly=false);$('feedback-kind').disabled=false;}
+    lastSubmittedFeedback = body;
+    notice('feedback-status', '');
+    showFeedbackConfirmation();
+  } catch {
+    notice('feedback-status', 'We couldn’t confirm submission. Your message is still here. Wait a moment before trying again.', true);
+  } finally {
+    clearTimeout(timer);
+    feedbackSending = false;
+    feedbackButtonSend.disabled = false;
+    feedbackButtonSend.textContent = 'Send feedback';
+    feedbackInputs.forEach(input => input.readOnly = false);
+    $('feedback-kind').disabled = false;
+  }
 };
 async function start(){
   try{
