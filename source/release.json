@@ -1,7 +1,7 @@
 {
-  "release_date": "2026-11-15",
+  "release_date": "2026-12-01",
   "simulator_revision": "c33fc2a721afb7c8357479d8470cdcb9fa7d9c99",
-  "website_input_revision": "6386d6227e6fe76b50b78f0630385c0c2cf92dbd",
+  "website_input_revision": "7a780204474c5ee615a4a4e2ea3d961e2db83929",
   "source_packages": {
     "07": {
       "archive": "inertance-2026-10-07-source.zip",
@@ -37,22 +37,22 @@
       "simulator_revision": "c33fc2a721afb7c8357479d8470cdcb9fa7d9c99",
       "website_input_revision": "6386d6227e6fe76b50b78f0630385c0c2cf92dbd",
       "clean_rebuild": "byte-for-byte PASS"
+    },
+    "2026-12-01": {
+      "archive": "inertance-2026-12-01-source.zip",
+      "sha256": "7744e0c7c928b8997cebf003f27d8363d2dbadc5f306b0fb822a8dbba3c9f14a",
+      "simulator_revision": "c33fc2a721afb7c8357479d8470cdcb9fa7d9c99",
+      "website_input_revision": "7a780204474c5ee615a4a4e2ea3d961e2db83929",
+      "clean_rebuild": "byte-for-byte PASS"
     }
   },
   "validation": {
-    "numerical_storage_suites": 19,
-    "development_browser_suites": 3,
-    "site_both_shell_suites": 14,
-    "source_package_checks": "PASS",
+    "feedback": "Passed desktop and phone browser regression with intercepted delivery",
     "preview_sizes": [
       1440,
       390
     ],
-    "analytics": "intercepted tests; live checks DNT",
-    "feedback": "intercepted tests; activated recipient configuration retained",
-    "reference_figure_states": 23,
-    "reference_types": 16,
-    "reference_favicon": "Local asset; corrected after initial live diagnostic"
+    "source_package_checks": "PASS"
   },
   "deployment_revision_authority": "GitHub Pages deployment headSha; mirror /release.json upstream_revision identifies the primary deployment. This record does not self-embed its future containing commit.",
   "limitations": [

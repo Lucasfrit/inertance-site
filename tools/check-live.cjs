@@ -93,7 +93,7 @@ const { chromium } = require(process.env.PLAYWRIGHT || path.join(process.env.HOM
     assert.deepEqual([...scriptHosts], [origin], 'all runtime JavaScript comes from our own site');
     const source = await page.goto(origin + '/source/'); assert.equal(source.status(), 200);
     assert.match(await page.textContent('main'), /AGPL-3.0-or-later/);
-    for (const name of ['inertance-2026-10-07-source', 'inertance-2026-10-12-source', 'inertance-2026-10-28-source', 'inertance-2026-11-15-source', 'inertance-2026-11-15-source-r2']) {
+    for (const name of ['inertance-2026-10-07-source', 'inertance-2026-10-12-source', 'inertance-2026-10-28-source', 'inertance-2026-11-15-source', 'inertance-2026-11-15-source-r2', 'inertance-2026-12-01-source']) {
       const verified = await page.evaluate(async name => {
         const zip = await fetch(`/source/${name}.zip`), sum = await fetch(`/source/${name}.sha256`);
         if (!zip.ok || !sum.ok) return false;
