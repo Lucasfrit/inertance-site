@@ -4,7 +4,7 @@
   "sources": [
     {
       "file": "cwas/simulator/editor-ui.js",
-      "sha256": "720a391748daf4c03cdde06e552d5aa582ad136c9a283a9801b88ac8eb5e3089"
+      "sha256": "fb61c157a6c34d6602962739b135a0f4bfa460e74f931f26a2c9a04e664695c6"
     },
     {
       "file": "cwas/simulator/editor-document.js",
