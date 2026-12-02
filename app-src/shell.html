@@ -14,6 +14,7 @@
 
     <label class="head-select"><span>Circuit</span><select id="ed-converter"><option value="">Choose circuit…</option></select></label>
 
+<div class="circuit-views" role="group" aria-label="Circuit view"><button type="button" data-circuit-view="hydraulic" aria-pressed="true">Hydraulic</button><button type="button" data-circuit-view="electrical" aria-pressed="false">Electrical</button></div>
     <details class="menu" data-menu>
       <summary>File</summary>
       <div class="menu-body">
@@ -238,7 +239,7 @@
     <aside id="ed-inspector" class="inspector" hidden>
       <div class="inspector-head"><div id="ed-selection">Select a component</div><button type="button" class="close" data-host="inspector-close" aria-label="Close properties">×</button></div>
       <div id="ed-fields"></div>
-      <div class="row"><button id="ed-rotate" type="button">Rotate ↻</button><button id="ed-lock" type="button">Lock</button><button id="ed-delete" type="button">Delete</button></div>
+      <div class="row"><button id="ed-rotate" type="button">Rotate ↻</button><button id="ed-lock" type="button">Lock</button><button id="ed-delete" type="button">Delete component</button></div>
     </aside>
   </div>
 

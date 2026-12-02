@@ -44,9 +44,9 @@ const server = http.createServer((req, res) => {
   assert.equal(await page.getAttribute('#ed-pipe', 'aria-pressed'), 'false', 'startup is a clean simulation view');
   assert.equal(await page.locator('[data-connection-target], [data-pipe-target], [data-loose-terminal]').count(),0,'no connection circles at startup');
   await page.click('[data-host=builder-toggle]');
-  assert.equal(await page.getAttribute('#ed-pipe','aria-pressed'),'true','opening Build enables connections');
+  assert.equal(await page.getAttribute('#ed-pipe','aria-pressed'),'false','opening Build allows picking and moving parts');
   await page.click('[data-part=pipe]');
-  assert.equal(await page.getAttribute('#ed-pipe','aria-pressed'),'true','Pipe stays armed when already active');
+  assert.equal(await page.getAttribute('#ed-pipe','aria-pressed'),'true','choosing Pipe arms connections');
   assert(await page.locator('[data-connection-target]').count()>0,'Build shows connection targets');
   await page.click('[data-host=builder-close]');
   assert.equal(await page.locator('[data-connection-target], [data-pipe-target]').count(),0,'closing Build hides connection targets');
@@ -128,6 +128,8 @@ const server = http.createServer((req, res) => {
   assert.equal(await page.getAttribute('#ed-add', 'aria-pressed'), 'false');
   await page.click('[data-host=builder-toggle]');
   await page.click('[data-host=builder-toggle]');
+  assert.equal(await page.getAttribute('#ed-pipe', 'aria-pressed'), 'false');
+  await page.click('[data-part=pipe]');
   assert.equal(await page.getAttribute('#ed-pipe', 'aria-pressed'), 'true');
   await page.locator('#ed-canvas').press('Escape');
   assert.equal(await page.getAttribute('#ed-pipe', 'aria-pressed'), 'false');
@@ -144,7 +146,7 @@ const server = http.createServer((req, res) => {
   assert((await page.locator('#ed-plots clipPath rect').first().getAttribute('width')) > 100, 'full waveform remains visible at time zero');
   assert(await page.locator('.reference-line').count() >= 4, 'measured extrema rendered');
   assert(await page.locator('.derived-level math').count() >= 2, 'circuit-derived symbolic peak expressions rendered');
-  assert.equal(await page.locator('.plot-heading strong').first().textContent(), 'Lout · Voltage', 'plot title clearly identifies component and signal');
+  assert.equal(await page.locator('.plot-heading strong').first().textContent(), 'Lout · Voltage (V)', 'plot title clearly identifies component and signal');
   assert(await page.locator('.plot-heading strong').first().evaluate(n => parseFloat(getComputedStyle(n).fontSize) >= 14 && +getComputedStyle(n).fontWeight >= 700), 'plot headers are prominent');
   await page.locator('.waveform-expressions summary').first().click();
   assert.match(await page.locator('.waveform-expressions').first().textContent(), /KVL/);
@@ -264,7 +266,7 @@ const server = http.createServer((req, res) => {
   await page.click('[data-host=setup-close]');
   await page.click('[data-dock=build]');
   assert(await page.locator('.builder').isVisible());
-  assert.equal(await page.getAttribute('#ed-pipe', 'aria-pressed'), 'true', 'phone Build activates Connect');
+  assert.equal(await page.getAttribute('#ed-pipe', 'aria-pressed'), 'false', 'phone Build allows selecting components');
   await page.screenshot({ path: path.join(out, 'app-phone-build.png') });
   await page.click('[data-part=pipe]');
   assert(await page.locator('.builder').isHidden(),'phone Pipe tool gives the canvas back');

@@ -63,7 +63,7 @@ editor_ids |= set(re.findall(r"get\('((?:ed-)[a-z0-9-]+)'\)", (SIM / "editor-imp
 shell_ids = re.findall(r'\bid="(ed-[a-z0-9-]+)"', shell)
 absent = sorted(editor_ids - set(shell_ids))
 dupes = sorted({i for i in shell_ids if shell_ids.count(i) > 1})
-created_by_editor = {"ed-magnetic", "ed-mem-live"}  # built inside #ed-fields at run time, looked up defensively
+created_by_editor = {"ed-magnetic", "ed-mem-live", "ed-signal-picker"}  # created by editor-ui.js at run time
 absent = [i for i in absent if i not in created_by_editor]
 if absent or dupes:
     sys.exit(f"shell/editor id contract broken. missing: {absent} duplicated: {dupes}")

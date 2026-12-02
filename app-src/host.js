@@ -89,7 +89,7 @@ host('builder-toggle').addEventListener('click', e => {
   e.currentTarget.classList.toggle('active', !hidden);
   e.currentTarget.setAttribute('aria-pressed', String(!hidden));
   store.set('builder', hidden ? 'hidden' : 'shown');
-  if (hidden) escapeKey(); else activateConnect();
+  escapeKey();
 });
 if (store.get('builder') !== 'shown') host('builder-toggle').click();
 
@@ -362,7 +362,7 @@ function setSheet(name, toggle = true) {
   if(next!=='build'&&$('#ed-pipe').getAttribute('aria-pressed')==='true')escapeKey();
   if (next) root.dataset.sheet = next; else delete root.dataset.sheet;
   if (next !== 'inspect' && !$('#ed-inspector').hidden && phone.matches) $('#ed-inspector-toggle').click();
-  if (next === 'build') { work.classList.remove('builder-hidden'); activateConnect(); }
+  if (next === 'build') { work.classList.remove('builder-hidden'); escapeKey(); }
   refreshDock();
 }
 function refreshDock() {
