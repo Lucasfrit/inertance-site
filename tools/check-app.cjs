@@ -282,6 +282,8 @@ const server = http.createServer((req, res) => {
 
   // Report reference: formulas annotate physical levels, without changing physics.
   await page.selectOption('#ed-converter','fullboost',{force:true}); await idle();
+  // Selecting a circuit opens the Builder sheet on phones. Return to the canvas before using the plot controls.
+  await page.click('[data-dock=canvas]');
   const documentBeforeReference = await page.evaluate(() => JSON.stringify(circuitEditor.document));
   const physicsBeforeReference = await page.evaluate(() => circuitEditor.model.metadata.mode);
   await page.selectOption('[data-host=signal]', 'T1');
