@@ -51,7 +51,7 @@ const cors = {'access-control-allow-origin':'*'};
     if (config === undefined) pairs.set(hits,posthogHits);
     return result;
   }
-  const settings=async page=>{if(await page.locator('[data-analytics-settings]').isHidden())await page.locator('.menu > summary').filter({hasText:'Help'}).click();await page.click('[data-analytics-settings]');};
+  const settings=async page=>{if(await page.locator('[data-analytics-settings]').isHidden())await page.locator('.menu > summary').filter({hasText:'About'}).click();await page.click('[data-analytics-settings]');};
   const action=async(page,id)=>page.evaluate(id=>document.getElementById(id).click(),id);
   const settle=async page=>{await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));};
   const waitHits=async(hits,n)=>{const other=pairs.get(hits);for(let i=0;i<100 && (hits.length<n || (other && other.length<n));i++)await new Promise(r=>setTimeout(r,20));assert.equal(hits.length,n);if(other)assert.equal(other.length,n);};
