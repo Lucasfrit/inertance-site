@@ -1,7 +1,7 @@
 {
-  "release_date": "2026-12-02",
-  "simulator_revision": "469b65422a7c4dfe236cea2b79fe0293911eebf9",
-  "website_input_revision": "9f823109b51568f6afb3ff3d04a18a5c4631d737",
+  "release_date": "2026-12-03",
+  "simulator_revision": "743d5a76c451147a7adcd7c56f2ff7f2f62cb955",
+  "website_input_revision": "7a9cd8fe2b483d604c4d16f6515b6e3b1a094473",
   "source_packages": {
     "07": {
       "archive": "inertance-2026-10-07-source.zip",
@@ -58,11 +58,22 @@
       "simulator_revision": "469b65422a7c4dfe236cea2b79fe0293911eebf9",
       "clean_rebuild": "byte-for-byte PASS",
       "sha256": "35a42312b5be647ca292cda870b10986716eab9be70a5ab07af81f216884c550"
+    },
+    "2026-12-03": {
+      "archive": "inertance-2026-12-03-source.zip",
+      "website_input_revision": "7a9cd8fe2b483d604c4d16f6515b6e3b1a094473",
+      "simulator_revision": "743d5a76c451147a7adcd7c56f2ff7f2f62cb955",
+      "clean_rebuild": "byte-for-byte PASS",
+      "sha256": "dbc4115a073ba1467c6cb445a02c0107b41e77b9e2c51f515467395e8b5007b1"
     }
   },
   "validation": {
     "source_package_checks": "PASS",
-    "integrated_browser_checks": "Electrical editing, view switching, signal picker and multi-selection at desktop and phone sizes."
+    "preview_sizes": [
+      1440,
+      390
+    ],
+    "feedback": "Delivery intercepted during browser tests."
   },
   "deployment_revision_authority": "GitHub Pages deployment headSha; mirror /release.json upstream_revision identifies the primary deployment. This record does not self-embed its future containing commit.",
   "limitations": [
