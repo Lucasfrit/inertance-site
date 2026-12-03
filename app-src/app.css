@@ -97,7 +97,8 @@ body{overflow:hidden}
 .parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:4px;margin-top:8px}
 .parts button{display:flex;align-items:center;gap:4px;text-align:left;padding:3px 4px;min-width:0;overflow:hidden;font-size:11.5px!important}
 .parts button span{overflow:hidden;text-overflow:ellipsis}
-.water-symbol{display:block;width:26px;height:17px;color:var(--c-accent);overflow:visible;flex:0 0 auto}
+.parts :is(.water-symbol,.electric-icon){width:32px;height:28px;flex:none}
+.water-symbol{display:block;color:var(--c-accent);overflow:visible;flex:0 0 auto}
 .parts button.active .water-symbol{color:inherit}
 .builder-note{font-size:11px;color:var(--c-muted);margin:10px 0 0;line-height:1.5}
 
@@ -500,9 +501,15 @@ body.page-scroll{overflow:auto}
 .circuit-views button{font:inherit;font-size:12px;padding:4px 8px;border:1px solid #8797a0;border-radius:4px;cursor:pointer}
 .circuit-views button[aria-pressed=true]{background:#175573;color:white}
 [data-terminal-handle]{opacity:0;pointer-events:none}
-[data-component]:is(:hover,:focus-within,[data-selected]) [data-terminal-handle]{opacity:1;pointer-events:all;cursor:crosshair}
-[data-part] .electric-icon{display:none;width:32px;height:28px}
+[data-terminal-handle]:focus{opacity:1;pointer-events:all;cursor:crosshair}
+@media(min-width:761px){
+ .work:not(.builder-hidden) #ed-canvas:is(:hover,:focus-within) [data-terminal-handle],
+ .work:not(.builder-hidden) [data-terminal-owner][data-selected] [data-terminal-handle]{opacity:1;pointer-events:all;cursor:crosshair}
+}
+@media(max-width:760px){
+ .app[data-sheet=build] #ed-canvas:hover [data-terminal-handle],
+ .app[data-sheet=build] [data-terminal-owner][data-selected] [data-terminal-handle]{opacity:1;pointer-events:all;cursor:crosshair}
+}
+[data-part] .electric-icon{display:none}
 [data-circuit-view=electrical] [data-part] .electric-icon{display:block}
 [data-circuit-view=electrical] [data-part] .water-symbol{display:none}
-
-#circuit-editor:has([data-host="builder-toggle"][aria-pressed=false]) [data-component]:not(:focus-within) [data-terminal-handle]{opacity:0;pointer-events:none}
