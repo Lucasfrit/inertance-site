@@ -29,5 +29,14 @@ for(const view of ['hydraulic','electrical']){
  await p.mouse.move(h.x,h.y);await p.mouse.click(h.x,h.y);assert.equal(await p.locator('#ed-pipe').getAttribute('aria-pressed'),'true');await p.keyboard.press('Escape');
  if(width===1440){await p.locator('[data-component-label="L1"]').hover();assert.equal(await first.evaluate(e=>getComputedStyle(e).opacity),'1');await canvas.screenshot({path:path.join(out,'handles-'+view+'.png')});}
 }
+await p.locator('[data-part=resistor]').click();
+const label=canvas.locator('[data-component-label="L1"]');
+await label.hover();
+const hint=canvas.locator('[data-placement-hints][data-terminal-owner="L1"] circle').first();
+assert.equal(await hint.evaluate(e=>getComputedStyle(e).opacity),'1');
+assert.equal(await p.evaluate(()=>document.querySelector('#ed-add').getAttribute('aria-pressed')),'true');
+const before=await p.evaluate(()=>circuitEditor.document.components.length);
+await canvas.click({position:{x:40,y:70}});
+assert.equal(await p.evaluate(()=>circuitEditor.document.components.length),before+1);
 assert.deepEqual(sizes.hydraulic,sizes.electrical);console.log(width+'px: initial hidden, Build hover, actionable ring and all palette dimensions passed');await p.close();
 }}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
