@@ -71,6 +71,14 @@ converter.addEventListener('change', () => {
 const palette = $('#ed-palette');
 const parts = $$('[data-part]');
 host('part-count').textContent = (parts.length-1) + ' parts + pipe';
+for (const part of parts) {
+  part.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch') work.setAttribute('data-palette-hover', '');
+  });
+  part.addEventListener('pointerleave', () => work.removeAttribute('data-palette-hover'));
+  part.addEventListener('focus', () => work.toggleAttribute('data-palette-focus', part.matches(':focus-visible')));
+  part.addEventListener('blur', () => work.removeAttribute('data-palette-focus'));
+}
 parts.forEach(button => button.addEventListener('click', () => {
   if(button.dataset.part==='pipe'){
     if(phone.matches){root.dataset.dockFocus='canvas';setSheet(null);}

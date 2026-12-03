@@ -504,6 +504,7 @@ body.page-scroll{overflow:auto}
 /* Placement hints must let the click reach the canvas placement tool. */
 #ed-canvas [data-placement-hints] [data-terminal-handle]{pointer-events:none}
 [data-terminal-owner][data-hovered] [data-terminal-handle]{opacity:1;pointer-events:all;cursor:crosshair}
+.work[data-palette-hover] [data-terminal-handle],.work[data-palette-focus] [data-terminal-handle]{opacity:1}
 [data-terminal-handle]:focus{opacity:1;pointer-events:all;cursor:crosshair}
 @media(min-width:761px){
  .work:not(.builder-hidden) #ed-canvas:is(:hover,:focus-within) [data-terminal-handle],

@@ -531,6 +531,7 @@ body.page-scroll{overflow:auto}
 /* Placement hints must let the click reach the canvas placement tool. */
 #ed-canvas [data-placement-hints] [data-terminal-handle]{pointer-events:none}
 [data-terminal-owner][data-hovered] [data-terminal-handle]{opacity:1;pointer-events:all;cursor:crosshair}
+.work[data-palette-hover] [data-terminal-handle],.work[data-palette-focus] [data-terminal-handle]{opacity:1}
 [data-terminal-handle]:focus{opacity:1;pointer-events:all;cursor:crosshair}
 @media(min-width:761px){
  .work:not(.builder-hidden) #ed-canvas:is(:hover,:focus-within) [data-terminal-handle],
@@ -3526,6 +3527,14 @@ converter.addEventListener('change', () => {
 const palette = $('#ed-palette');
 const parts = $$('[data-part]');
 host('part-count').textContent = (parts.length-1) + ' parts + pipe';
+for (const part of parts) {
+  part.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch') work.setAttribute('data-palette-hover', '');
+  });
+  part.addEventListener('pointerleave', () => work.removeAttribute('data-palette-hover'));
+  part.addEventListener('focus', () => work.toggleAttribute('data-palette-focus', part.matches(':focus-visible')));
+  part.addEventListener('blur', () => work.removeAttribute('data-palette-focus'));
+}
 parts.forEach(button => button.addEventListener('click', () => {
   if(button.dataset.part==='pipe'){
     if(phone.matches){root.dataset.dockFocus='canvas';setSheet(null);}
