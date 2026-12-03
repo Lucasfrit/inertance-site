@@ -52,7 +52,7 @@
       <summary>Help</summary>
       <div class="menu-body help">
         <b>Build and explore</b>
-        <p>Choose a circuit to try. Run / Pause controls playback; Simulation changes the model and timing. Open <em>About → How it works</em> for component figures, equations and the water analogy.</p>
+        <p>Choose a circuit to try. Run / Pause controls playback; Simulation changes the model and timing. Open <em>Help → How it works</em> for component figures, equations and the water analogy.</p>
         <details class="help-topic"><summary>Edit parts and pipes</summary>
           <p>In Build, choose a part and click to place it. Click two fittings to connect a pipe; click a pipe to branch it. Crossings do not connect. Loose fittings are highlighted while connecting.</p>
           <p>Click a part for Properties and its waveforms. Drag parts or pipe bends to move them; Shift-drag detaches a part. Drop a loose two-terminal part onto a highlighted pipe to insert it. Drag empty space to pan.</p>
@@ -68,21 +68,26 @@
         </details>
         <nav class="help-links" aria-label="Help resources">
           <a href="https://github.com/Lucasfrit/inertance-site/issues" target="_blank" rel="noopener">Report a problem</a>
+          <a data-analogy-reference href="../analogy/?from=app" target="_blank" rel="opener">How it works</a>
+          <a href="../changelog/" target="_blank" rel="noopener">What’s new</a>
+          <a href="../source/" target="_blank" rel="noopener">Source &amp; licences</a>
         </nav>
+        <button type="button" data-analytics-settings>Analytics settings</button>
+        <p class="menu-note build-stamp" data-host="build"></p>
+
       </div>
     </details>
 
     <details class="menu" data-menu>
       <summary>About</summary>
       <div class="menu-body help about">
+        <b>About Inertance</b>
+        <p>Inertance is a free circuit simulator by Lucas Wybrandt. Switch between electrical symbols and a water analogy to see how voltage, current and stored energy change over time.</p>
         <nav class="help-links" aria-label="About resources">
-          <a data-analogy-reference href="../analogy/?from=app" target="_blank" rel="opener">How it works</a>
-          <a href="../about/#lucas" target="_blank" rel="noopener">About Lucas</a>
-          <a href="../changelog/" target="_blank" rel="noopener">What’s new</a>
-          <a href="../source/" target="_blank" rel="noopener">Source &amp; licences</a>
+          <a target="_blank" rel="noopener" href="https://github.com/Lucasfrit/inertance-site">GitHub</a>
+          <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/lucas-frithiof-wybrandt-3b79431b7/">LinkedIn</a>
+          <a target="_blank" rel="noopener" href="https://www.printables.com">Printables</a>
         </nav>
-        <button type="button" data-analytics-settings>Analytics settings</button>
-        <p class="menu-note build-stamp" data-host="build"></p>
       </div>
     </details>
 

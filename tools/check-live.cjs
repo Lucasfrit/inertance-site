@@ -86,12 +86,13 @@ const { chromium } = require(process.env.PLAYWRIGHT || path.join(process.env.HOM
     const info = await page.goto(origin + '/about/');
     assert.equal(info.status(), 200);
     assert.match(await page.textContent('main'), /Lucas Wybrandt/);
-    assert.match(await page.textContent('main'), /Simulations run in your browser/);
+    assert.equal(await page.getByRole('link',{name:'Printables',exact:true}).getAttribute('href'),'https://www.printables.com');
     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), canonical + '/about/');
     await page.screenshot({ path: path.join(out, 'live-about-phone.png'), fullPage: true });
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     assert.deepEqual([...scriptHosts], [origin], 'all runtime JavaScript comes from our own site');
     const source = await page.goto(origin + '/source/'); assert.equal(source.status(), 200);
+    assert.match(await page.textContent('main'), /Simulations run in your browser/);
     assert.match(await page.textContent('main'), /AGPL-3.0-or-later/);
     for (const name of ['inertance-2026-10-07-source', 'inertance-2026-10-12-source', 'inertance-2026-10-28-source', 'inertance-2026-11-15-source', 'inertance-2026-11-15-source-r2', 'inertance-2026-12-01-source','inertance-2026-12-02-source','inertance-2026-12-02-source-r2']) {
       const verified = await page.evaluate(async name => {
