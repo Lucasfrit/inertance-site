@@ -1,7 +1,7 @@
 {
-  "release_date": "2026-12-03",
+  "release_date": "2026-12-13",
   "simulator_revision": "743d5a76c451147a7adcd7c56f2ff7f2f62cb955",
-  "website_input_revision": "7a9cd8fe2b483d604c4d16f6515b6e3b1a094473",
+  "website_input_revision": "dd26c2736cff21bc65da99a3ccce9a9a8c787aa0",
   "source_packages": {
     "07": {
       "archive": "inertance-2026-10-07-source.zip",
@@ -65,6 +65,13 @@
       "simulator_revision": "743d5a76c451147a7adcd7c56f2ff7f2f62cb955",
       "clean_rebuild": "byte-for-byte PASS",
       "sha256": "dbc4115a073ba1467c6cb445a02c0107b41e77b9e2c51f515467395e8b5007b1"
+    },
+    "2026-12-13": {
+      "archive": "inertance-2026-12-13-source.zip",
+      "website_input_revision": "dd26c2736cff21bc65da99a3ccce9a9a8c787aa0",
+      "simulator_revision": "743d5a76c451147a7adcd7c56f2ff7f2f62cb955",
+      "clean_rebuild": "byte-for-byte PASS",
+      "sha256": "d2a3ce2c84e503b04f9652e992b06ff625249207341ca97129d41a6bbe1a2881"
     }
   },
   "validation": {
@@ -73,7 +80,7 @@
       1440,
       390
     ],
-    "feedback": "Delivery intercepted during browser tests."
+    "feedback": "Intercepted browser tests at both widths. Two separately authorized submissions to the hosted API from staged pages."
   },
   "deployment_revision_authority": "GitHub Pages deployment headSha; mirror /release.json upstream_revision identifies the primary deployment. This record does not self-embed its future containing commit.",
   "limitations": [
