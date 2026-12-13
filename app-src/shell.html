@@ -270,20 +270,21 @@
   <div class="community-head"><b>Feedback</b><button id="close-feedback" type="button" aria-label="Close feedback panel">×</button></div>
   <div class="community-content">
     <section id="feedback" aria-label="Feedback form">
-      <p class="muted">Send feedback directly to Lucas, or report a bug on GitHub.</p>
+      <p class="muted">Send feedback to the private Inertance inbox.</p>
       <div class="feedback-links"><a href="https://github.com/Lucasfrit/inertance-site/issues/new" target="_blank" rel="noopener">Report a bug ↗</a><a href="https://github.com/Lucasfrit/inertance-site/issues" target="_blank" rel="noopener">View existing issues ↗</a></div>
       <section id="feedback-confirmation" aria-labelledby="feedback-confirmation-title" hidden>
         <h2 id="feedback-confirmation-title" tabindex="-1">Feedback submitted</h2>
-        <p>Thank you. Your message was accepted for delivery to Lucas.</p>
+        <p>Thank you for your feedback!</p><p id="feedback-delivery" style="overflow-wrap:anywhere" hidden></p>
         <button type="button" id="new-feedback">Send another message</button>
       </section>
-      <form id="feedback-form" class="panel" action="https://formsubmit.co/ajax/lucas@wybrandt.dk" method="post">
+      <form id="feedback-form" class="panel" action="https://inertance-feedback.wybrandt-apps.workers.dev/api/feedback" method="post">
         <label>Topic<select id="feedback-kind" name="topic"><option value="idea">Suggestion</option><option value="bug">Bug report</option></select></label>
-        <label>Title<input id="feedback-title" name="title" required placeholder="What could improve?"></label>
-        <label>Details<textarea id="feedback-body" name="message" rows="5" required></textarea></label>
-        <label>Email (optional)<input id="feedback-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Title<input id="feedback-title" name="title" required maxlength="200" placeholder="What could improve?"></label>
+        <label>Details<textarea id="feedback-body" name="message" rows="5" required maxlength="24000"></textarea></label>
+        <label>Email (optional)<input id="feedback-email" name="email" type="email" maxlength="254" aria-describedby="feedback-email-note" autocomplete="email" placeholder="you@example.com"></label>
+        <p id="feedback-email-note" class="muted">Enter your email for a receipt and an update if we act on your feedback.</p>
         <label class="feedback-trap" aria-hidden="true">Leave blank<input name="_honey" tabindex="-1" autocomplete="off"></label>
-        <p class="muted">Your message and optional reply email are sent privately to Lucas via <a href="https://formsubmit.co/" target="_blank" rel="noopener">FormSubmit</a>.</p>
+        <p class="muted">Your feedback and optional reply address are saved in Inertance’s private inbox.</p>
         <p id="feedback-status" class="status" role="status"></p>
         <button class="primary" type="submit" id="send-feedback">Send feedback</button>
       </form>

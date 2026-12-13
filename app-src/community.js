@@ -214,8 +214,10 @@ const feedbackForm = $('feedback-form');
 const feedbackConfirmation = $('feedback-confirmation');
 const feedbackButtonSend = $('send-feedback');
 const feedbackInputs = [$('feedback-kind'), $('feedback-title'), $('feedback-body'), $('feedback-email')];
+const feedbackTimeoutSeconds = 5;
 let feedbackSending = false;
 let lastSubmittedFeedback;
+let feedbackAttempt;
 
 function showFeedbackConfirmation() {
   feedbackConfirmation.hidden = false;
@@ -255,52 +257,70 @@ feedbackForm.onsubmit = async event => {
     return;
   }
   const payload = {
-    name: 'Inertance visitor',
     topic: bug ? 'Bug report' : 'Suggestion',
     title,
     message,
-    _subject: 'Inertance feedback · ' + (bug ? 'Bug: ' : 'Suggestion: ') + title,
-    _template: 'table',
-    _url: location.origin + location.pathname,
     _honey: feedbackForm.elements._honey.value,
-    ...(email ? {email, _replyto: email} : {})
+    ...(email ? {email} : {})
   };
-  const body = JSON.stringify(payload);
-  if (body === lastSubmittedFeedback) {
+  // FormSubmit's AJAX API accepts form-encoded fields and returns JSON.
+  // Sending the fields in this format avoids a separate browser preflight.
+  const body = new URLSearchParams(payload);
+  const submissionKey = body.toString();
+  if (submissionKey === lastSubmittedFeedback) {
     showFeedbackConfirmation();
     return;
   }
 
+  if (feedbackAttempt?.key !== submissionKey) {
+    feedbackAttempt = {key: submissionKey, id: crypto.randomUUID()};
+  }
+  body.set('submission_id', feedbackAttempt.id);
   feedbackSending = true;
   feedbackButtonSend.disabled = true;
   feedbackButtonSend.textContent = 'Sending…';
   feedbackInputs.forEach(input => input.readOnly = true);
   $('feedback-kind').disabled = true;
-  notice('feedback-status', 'Sending your feedback…');
+  notice('feedback-status', `Sending your feedback… This can take up to ${feedbackTimeoutSeconds} seconds.`);
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 60000);
+  let timer;
   try {
-    const response = await fetch(feedbackForm.action, {
+    // Bound the wait for both the network response and its body, even if abort
+    // alone does not settle the request. Late results cannot update this form.
+    const deadline = new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        reject(new Error('Feedback request timed out'));
+        controller.abort();
+      }, feedbackTimeoutSeconds * 1000);
+    });
+    const submission = fetch(feedbackForm.action, {
       method: 'POST',
-      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      headers: {'Accept': 'application/json'},
       body,
       credentials: 'omit',
       referrerPolicy: 'strict-origin',
       signal: controller.signal
-    });
-    const result = await response.json();
+    }).then(async response => ({response, result: await response.json()}));
+    const {response, result} = await Promise.race([submission, deadline]);
     if (!response.ok || (result?.success !== true && result?.success !== 'true')) {
-      const message = /activat/i.test(result?.message || '')
-        ? 'Feedback is waiting for inbox activation. Your message is still here.'
+      const message = typeof result?.message === 'string'
+        ? result.message + ' Your message is still here.'
         : 'Could not submit feedback. Your message is still here. Please try again.';
       notice('feedback-status', message, true);
       return;
     }
-    lastSubmittedFeedback = body;
+    if (result.reference !== feedbackAttempt.id) throw new Error('Unconfirmed feedback reference');
+    const delivery = $('feedback-delivery');
+    delivery.hidden = !email;
+    delivery.textContent = email ? 'We aim to send your receipt within 20 seconds to ' + email + '.' : '';
+    if (email && true) {
+      delivery.textContent += bug ? ' We’ll email you when we fix the issue.' : ' We’ll email you if we implement your suggestion.';
+    }
+    lastSubmittedFeedback = submissionKey;
     notice('feedback-status', '');
     showFeedbackConfirmation();
   } catch {
-    notice('feedback-status', 'We couldn’t confirm submission. Your message is still here. Wait a moment before trying again.', true);
+    notice('feedback-status', 'We couldn’t confirm submission. Your message is still here. Wait a moment, then try again if needed.', true);
   } finally {
     clearTimeout(timer);
     feedbackSending = false;

@@ -7,10 +7,10 @@ const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://loc
  const page=await browser.newPage({viewport:{width,height:width===390?844:1000}}),errors=[],sent=[];let mode='success',release;
  await page.addInitScript(() => {
   const schedule = window.setTimeout.bind(window);
-  window.setTimeout = (handler, delay, ...args) => schedule(handler, delay === 60000 && window.testFeedbackTimeout ? 1000 : delay, ...args);
+  window.setTimeout = (handler, delay, ...args) => schedule(handler, delay === 5000 && window.testFeedbackTimeout ? 1000 : delay, ...args);
  });
- page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',route=>{const url=route.request().url();if(url.startsWith(base))return route.continue();if(url==='https://formsubmit.co/ajax/lucas@wybrandt.dk'){sent.push(JSON.parse(route.request().postData()));if(mode==='network')return route.abort();if(mode==='non-json')return route.fulfill({body:'Unexpected response'});if(mode==='timeout')return new Promise(resolve=>{release=async()=>{await route.abort().catch(()=>{});resolve();};});if(mode==='hold')return new Promise(resolve=>{release=async()=>{await route.fulfill({json:{success:'true'}});resolve();};});return route.fulfill({status:mode==='http'?500:200,json:mode==='activation'?{success:'false',message:'This form needs activation'}:mode==='false'?{success:'false',message:'Unable to submit form'}:{success:'true'}});}throw Error('Unexpected external request '+url);});
- await page.goto(base+'/app/#memristor');await page.waitForFunction(()=>window.circuitEditor);await page.locator(width===390?'#feedback-dock':'#feedback-toggle').click();await page.locator('#feedback-panel').screenshot({path:path.join(out,`feedback-form-${width}.png`)});assert.equal(await page.locator('#feedback-title[maxlength],#feedback-body[maxlength],#feedback-body[minlength],#feedback-email[maxlength]').count(),0);
+ page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',route=>{const url=route.request().url();if(url.startsWith(base))return route.continue();if(url==='https://inertance-feedback.wybrandt-apps.workers.dev/api/feedback'){const data=Object.fromEntries(new URLSearchParams(route.request().postData()));sent.push(data);if(mode==='network')return route.abort();if(mode==='non-json')return route.fulfill({body:'Unexpected response'});if(mode==='timeout')return new Promise(resolve=>{release=async()=>{await route.abort().catch(()=>{});resolve();};});if(mode==='hold')return new Promise(resolve=>{release=async()=>{await route.fulfill({json:{success:true,reference:data.submission_id}});resolve();};});return route.fulfill({status:mode==='http'?500:200,json:mode==='activation'?{success:'false',message:'This form needs activation'}:mode==='false'?{success:'false',message:'Unable to submit form'}:{success:true,reference:data.submission_id}});}throw Error('Unexpected external request '+url);});
+ await page.goto(base+'/app/#memristor');await page.waitForFunction(()=>window.circuitEditor);await page.locator(width===390?'#feedback-dock':'#feedback-toggle').click();await page.locator('#feedback-panel').screenshot({path:path.join(out,`feedback-form-${width}.png`)});assert.equal(await page.locator('#feedback-title[maxlength],#feedback-body[maxlength],#feedback-body[minlength],#feedback-email[maxlength]').count(),3);
  assert.equal(await page.locator('#download-feedback,#github-feedback').count(),0,'sending replaces draft/export flow');assert(await page.locator('.feedback-links a[href$="/issues"]').isVisible());
  const form = page.locator('#feedback-form'), send = page.locator('#send-feedback');
  const confirmation = page.getByRole('heading', { name: 'Feedback submitted' });
@@ -57,9 +57,9 @@ const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://loc
  await confirmation.waitFor({state:'visible'});
  assert.equal(sent.at(-1).title.length,150);
  assert.equal(sent.at(-1).message,long,'no truncation or whitespace loss');
- assert.equal(sent.at(-1)._replyto,'reply@example.invalid');
+ assert.match(await page.locator('#feedback-delivery').innerText(),/reply@example.invalid/);
  assert.equal(sent.at(-1).email,'reply@example.invalid');
- assert(!sent.at(-1)._url.includes('#'));
+ assert(!('_url' in sent.at(-1)));
  await page.locator('#new-feedback').click();
  await page.fill('#feedback-title','Failure and recovery');
  for (const failure of ['false','activation','http','network','non-json']) {
@@ -72,7 +72,7 @@ const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://loc
   const status=await page.locator('#feedback-status').textContent();
   if (failure==='activation') assert.match(status,/activation/);
   else if (['network','non-json'].includes(failure)) assert.match(status,/couldn’t confirm submission/);
-  else assert.match(status,/Could not submit feedback/);
+  else assert.match(status,/Could not submit feedback|Unable to submit form/);
  }
  mode='timeout';
  await page.evaluate(() => { window.testFeedbackTimeout = true; });
